@@ -16,24 +16,22 @@ test('While in the homepage the user can perform basic navigation via the keyboa
                 break;
             }
         }
+        await expect(sortSelect).toBeFocused();
     })
 
     await test.step('Cycle between the options and select to sort reversed Alphabetically', async () => {
         const reversedOptionText = 'Name (Z - A)'
-
-        await page.keyboard.press('Enter');
-        await page.keyboard.press('ArrowDown');
-        await page.keyboard.press('ArrowDown');
-        await page.keyboard.press('Enter');
-
-        await expect(sortSelect.locator('option:checked')).toHaveText(reversedOptionText);
+        await homePage.selectSortOptionWithKeyboard(reversedOptionText);
     })
 
-    const firstProduct = 'Wood Saw'
-    const secondProduct = 'Wood Carving Chisels'
+    await test.step('Verify products are listed in reverse alphabetical order', async () => {
+        await expect.poll(async () => {
+            const productNames = (await page.getByTestId('product-name').allTextContents())
+                .map(name => name.trim());
 
-    await test.step('Evaluate if the first two product are the ones defined above respectively', async () => {
-        await expect(page.getByTestId('product-name').nth(0)).toHaveText(firstProduct)
-        await expect(page.getByTestId('product-name').nth(1)).toHaveText(secondProduct)
+            return productNames.length > 0 && productNames.every((name, index) =>
+                index === 0 || productNames[index - 1].localeCompare(name) >= 0
+            );
+        }).toBe(true);
     })
 })

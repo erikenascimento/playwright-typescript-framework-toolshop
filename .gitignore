@@ -157,3 +157,6 @@ vite.config.ts.timestamp-*
 
 # AI Generated "Roadmap" helper
 .roadmap.md
+
+# Work in Progress scripts
+.WIP_*

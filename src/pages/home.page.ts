@@ -18,4 +18,18 @@ export class HomePage {
         await this.categoriesButton.click();
         await expect(this.categoriesDropdown).toBeVisible();
     }
+
+    async selectSortOptionWithKeyboard(optionText: string) {
+        const selectedOption = this.sortSelect.locator('option:checked');
+        const optionCount = await this.sortSelect.locator('option').count();
+
+        for (let i = 0; i < optionCount; i++) {
+            if (await selectedOption.textContent() === optionText) {
+                return;
+            }
+            await this.page.keyboard.press('ArrowDown');
+        }
+
+        await expect(selectedOption).toHaveText(optionText);
+    }
 }
