@@ -56,6 +56,11 @@ npx playwright show-report
 
 The other folders are just basic scaffolding from Playwright installer  
 
+### The [docs](./docs) directory
+This directory contains various info about the project, they are only interesting for one kinds of person, the one that wants to understand the reasoning over some decisions, and that person is myself. It happened way too often for me to look back into a past project and not understand what some of the syntax are and why I chose to do things one way over the other. I might end up moving those files from this repository, maybe not; for now, they will stay in this directory.  
+
+The subdirectory [test_docs](./docs/test_docs/) is the place I discuss some decisions regarding the test scripts with the same name as in the .md
+
 ## Testing Strategy
 dksapjdsioapdj
 

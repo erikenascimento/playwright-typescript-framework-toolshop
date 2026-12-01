@@ -27,7 +27,6 @@ test('While in the homepage the user can perform basic navigation via the keyboa
     await test.step('Verify products are listed in reverse alphabetical order', async () => {
         await expect.poll(async () => {
             const productNames = (await page.getByTestId('product-name').allTextContents())
-                .map(name => name.trim());
 
             return productNames.length > 0 && productNames.every((name, index) =>
                 index === 0 || productNames[index - 1].localeCompare(name) >= 0
